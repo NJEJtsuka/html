@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Sirius</title>
+    <link rel="stylesheet" href="Style/Personagens.css">
+</head>
+<body>
+
+    <div class="character-page">
+
+        <div class="video-section">
+            <video autoplay muted loop playsinline>
+                <source src="video/Orion.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="abilities-bar">
+
+            <!-- 
+                Esta página é especial: tem DOIS personagens em um (Sirius/Orion)
+                que se alternam com um botão. Por isso os elementos têm "id"
+                (passive, abilitiesGrid, charName, charDesc, swapBtn) — são
+                esses IDs que o Sirius.js usa com document.getElementById()
+                para trocar o conteúdo.
+            -->
+            <div class="passive-slot" id="passive" data-desc="Sirius absorve luz estelar, regenerando energia em combate.">
+                <div class="icon-frame">
+                    <img src="Imag/Passiva.png" alt="Passiva">
+                </div>
+                <span class="passive-label">Passive</span>
+            </div>
+
+            <div class="abilities-grid" id="abilitiesGrid">
+
+                <!-- 
+                    Nota: aqui as imagens têm a classe "ability-icon"
+                    porque o Sirius.js precisa de as conseguir selecionar
+                    (querySelector) para trocar o "src" ao mudar de forma.
+                -->
+                <div class="ability-slot" data-desc="Dispara um raio de energia estelar concentrada.">
+                    <div class="icon-frame">
+                        <img class="ability-icon" src="Imag/1 Sirius.png" alt="Stellar Ray">
+                    </div>
+                    <span class="ability-name">Stellar Ray</span>
+                    <span class="ability-rank">Max Rank</span>
+                    <span class="ability-key">1</span>
+                </div>
+
+                <div class="ability-slot" data-desc="Invoca o poder de Orion num golpe devastador.">
+                    <div class="icon-frame">
+                        <img class="ability-icon" src="Imag/2 Sirius.png" alt="Orion Strike">
+                    </div>
+                    <span class="ability-name">Orion Strike</span>
+                    <span class="ability-rank">Max Rank</span>
+                    <span class="ability-key">2</span>
+                </div>
+
+                <div class="ability-slot" data-desc="Desenha uma constelação que danifica inimigos na área.">
+                    <div class="icon-frame">
+                        <img class="ability-icon" src="Imag/3 Sirius.png" alt="Constellation">
+                    </div>
+                    <span class="ability-name">Constellation</span>
+                    <span class="ability-rank">Max Rank</span>
+                    <span class="ability-key">3</span>
+                </div>
+
+                <div class="ability-slot" data-desc="Liberta uma explosão estelar que atinge todos os alvos próximos.">
+                    <div class="icon-frame">
+                        <img class="ability-icon" src="Imag/4 duplo.png" alt="Supernova">
+                    </div>
+                    <span class="ability-name">Supernova</span>
+                    <span class="ability-rank">Max Rank</span>
+                    <span class="ability-key">4</span>
+                </div>
+
+            </div>
+
+            <div class="character-info">
+                <h1 class="character-name" id="charName">Sirius</h1>
+                <p class="character-desc" id="charDesc">
+                    Sirius é um caçador estelar que canaliza a energia
+                    das constelações para devastar os seus inimigos.
+                </p>
+
+                <!-- 
+                    Este botão não tem href: tem um "id" (swapBtn) que o
+                    Sirius.js usa para lhe adicionar um addEventListener.
+                    É esse listener que troca todo o conteúdo da página
+                    entre Sirius e Orion.
+                -->
+                <button class="swap-btn" id="swapBtn">Alternar para Orion</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script que faz a troca dinâmica entre Sirius e Orion -->
+    <script src="Sirius.js"></script>
+
+    <a class="back-btn" href="Index.html" title="Voltar ao mapa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Voltar
+    </a>
+
+</body>
+</html>

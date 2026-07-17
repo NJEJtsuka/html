@@ -1,0 +1,169 @@
+/* Importa a fonte "Rajdhani" do Google Fonts, com vários pesos (300 a 700) */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+html,
+body{
+    margin:0;
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+    overflow-y:auto;
+    background:black;
+}
+
+/* PRIMEIRO ECRÃ — MAPA */
+
+.map-hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* FUNDO */
+
+.background{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:0;
+
+    pointer-events:none;
+}
+
+/* CONTAINER */
+
+.mapContainer{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:5;
+
+    pointer-events:none;
+}
+
+/* PALCO DO MAPA (imagem + textos) */
+
+.mapStage{
+
+    position:relative;
+
+    width:fit-content;
+    height:fit-content;
+
+    pointer-events:auto;
+}
+
+/* MAPA */
+
+#mapa{
+
+    display:block;
+
+    max-width:98vw;
+    max-height:98vh;
+
+    width:auto;
+    height:auto;
+}
+
+/* TEXTOS */
+
+.mapStage h2{
+
+    position:absolute;
+
+    color:white;
+
+    text-shadow:0 0 10px black;
+
+    pointer-events:none;
+
+    z-index:10;
+
+    margin:0;
+
+    font-size:1rem;
+
+    white-space:nowrap;
+}
+
+/* POSIÇÕES */
+
+.jupiter{
+    top:395px;
+    left:550px;
+}
+
+.ceres{
+    top:210px;
+    left:535px;
+}
+
+.sedna{
+    top:40px;
+    left:745px;
+}
+
+.mars{
+    top:287px;
+    right:693px;
+}
+
+.eris{
+    top:220px;
+    right:450px;
+}
+
+.terra{
+    top:450px;
+    right:440px;
+}
+
+.lua{
+    bottom:410px;
+    right:342px;
+}
+
+.neptuno{
+    bottom:170px;
+    right:190px;
+}
+
+.venus{
+    bottom:250px;
+    right:540px;
+}
+
+.mercury{
+    bottom:275px;
+    left:700px;
+}
+
+.ia{
+    bottom:310px;
+    left:400px;
+}
+
+.saturn{
+    bottom:150px;
+    left:510px;
+}
+
+.europe{
+    top:477px;
+    left:285px;
+}

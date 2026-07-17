@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Em Desenvolvimento</title>
+
+<!-- 
+    Esta página usa CSS "inline" (dentro do próprio <head>, com <style>)
+    em vez de um ficheiro .css separado.
+-->
+<style>
+  body {
+    background-color: #0d1117;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 100px;
+  }
+
+  h1 {
+    color: #e8b64c;
+  }
+
+  p {
+    color: #cccccc;
+    font-size: 18px;
+  }
+
+  .botao {
+    margin-top: 30px;
+    background-color: #e8b64c;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* Ao passar o rato, o botão fica com uma cor dourada mais escura */
+  .botao:hover {
+    background-color: #cf9f3a;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Página em Desenvolvimento</h1>
+  <p>Esta página ainda está a ser construída. Volta mais tarde!</p>
+
+  <!-- 
+      history.back() é uma função já incluída no browser (não precisa
+      de nenhum <script> extra). Volta à página anterior do histórico.
+  -->
+  <button class="botao" onclick="history.back()">Voltar</button>
+
+</body>
+</html>

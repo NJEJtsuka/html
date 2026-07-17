@@ -1,0 +1,305 @@
+/* -------------------- */
+/* Geral */
+/* -------------------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#0b0d12;
+    color:#d8d8d8;
+    line-height:1.7;
+}
+
+/* -------------------- */
+/* Cabeçalho */
+/* -------------------- */
+
+header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 60px;
+
+    background:#15181d;
+
+    border-bottom:3px solid #c8a542;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+
+    color:#f3d36a;
+
+    letter-spacing:2px;
+}
+
+header a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+/* 
+    EFEITO DE HOVER (link do cabeçalho): só muda de cor (branco -> azul),
+    suavizado pela "transition" de 0.3s definida acima.
+*/
+header a:hover{
+
+    color:#58d9ff;
+}
+
+/* -------------------- */
+/* Layout */
+/* -------------------- */
+
+.wikiLayout{
+
+    display:grid;
+
+    grid-template-columns:320px 1fr;
+
+    gap:40px;
+
+    max-width:1500px;
+
+    margin:50px auto;
+
+    padding:0 40px;
+
+    align-items:start;
+}
+
+/* -------------------- */
+/* Infobox */
+/* -------------------- */
+
+.infobox{
+
+    position:sticky;
+
+    top:100px;
+
+    background:#161b22;
+
+    border:2px solid #c8a542;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+.infobox img{
+
+    width:100%;
+
+    display:block;
+
+    background:#0f1218;
+}
+
+.infobox h2{
+
+    text-align:center;
+
+    padding:20px;
+
+    color:#f4d46c;
+
+    border-bottom:1px solid #333;
+}
+
+.infobox table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+.infobox th{
+
+    width:40%;
+
+    padding:12px;
+
+    background:#202732;
+
+    color:#f2d06b;
+
+    text-align:left;
+
+    border:1px solid #2d3642;
+}
+
+.infobox td{
+
+    padding:12px;
+
+    border:1px solid #2d3642;
+}
+
+/* -------------------- */
+/* Conteúdo */
+/* -------------------- */
+
+.content{
+
+    background:#14181f;
+
+    border:2px solid #2a313c;
+
+    border-radius:15px;
+
+    padding:50px;
+
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+.content h1{
+
+    color:#f4d46c;
+
+    font-size:3rem;
+
+    margin-bottom:30px;
+}
+
+.content h2{
+
+    color:#58d9ff;
+
+    margin-top:50px;
+
+    margin-bottom:20px;
+
+    border-bottom:2px solid #2e3d4d;
+
+    padding-bottom:10px;
+}
+
+.content p{
+
+    margin-bottom:20px;
+
+    text-align:justify;
+}
+
+.content ul{
+
+    margin-left:30px;
+
+    margin-top:15px;
+}
+
+.content li{
+
+    margin-bottom:12px;
+}
+
+.content strong{
+
+    color:#f3d36a;
+}
+
+hr{
+
+    border:none;
+
+    border-top:2px solid #2d3642;
+
+    margin:40px 0;
+}
+
+/* -------------------- */
+/* Footer */
+/* -------------------- */
+
+footer{
+
+    margin-top:70px;
+
+    padding:25px;
+
+    text-align:center;
+
+    background:#15181d;
+
+    border-top:2px solid #c8a542;
+
+    color:#999;
+}
+
+/* -------------------- */
+/* Scrollbar */
+/* -------------------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#c8a542;
+
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#58d9ff;
+}
+
+/* -------------------- */
+/* Responsivo */
+/* -------------------- */
+
+@media(max-width:1000px){
+
+    .wikiLayout{
+
+        grid-template-columns:1fr;
+    }
+
+    .infobox{
+
+        position:static;
+    }
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+    }
+
+    .content{
+
+        padding:30px;
+    }
+
+    .content h1{
+
+        font-size:2.3rem;
+    }
+
+}

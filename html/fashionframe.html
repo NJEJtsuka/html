@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Museu Orokin</title>
+    <link rel="stylesheet" href="Style/fashionframe.css">
+</head>
+
+<body>
+
+    <!-- 
+        Modal (janela flutuante) para ver a imagem em tamanho grande.
+        Começa escondida (display:none no CSS) e só aparece quando
+        a função abrirImagem() é chamada, lá em baixo no <script>.
+        Clicar em qualquer parte do modal fecha-o.
+    -->
+    <div id="modal" onclick="fecharImagem()">
+        <img id="imagemModal" src="" alt="Imagem Ampliada">
+    </div>
+
+    <header>
+        <h1>Museu Orokin</h1>
+        <a href="index.html">← Voltar ao Sistema Solar</a>
+    </header>
+
+    <main>
+
+        <section id="hero">
+            <h2>Fashionframe</h2>
+
+            <p>
+                Bem-vindo ao Museu Orokin, uma galeria dedicada às mais impressionantes
+                personalizações de Warframes.
+            </p>
+        </section>
+
+        <!-- 
+            Galeria em grid (3 colunas). Cada .displayCase é uma "vitrine":
+            imagem + nome + estilo. Todas as imagens têm onclick="abrirImagem(this)"
+            — o "this" passa a própria imagem clicada para a função.
+        -->
+        <section id="gallery">
+
+            <article class="displayCase">
+
+                <img src="imag/limbo.png"
+                     alt="Limbo Prime"
+                     onclick="abrirImagem(this)">
+
+                <h3>Limbo</h3>
+
+                <p>Rift Negro</p>
+
+            </article>
+
+            <article class="displayCase">
+
+                <img src="imag/harrow.png"
+                     alt="Harrow Prime"
+                     onclick="abrirImagem(this)">
+
+                <h3>Harrow</h3>
+
+                <p>Espectro da Noite</p>
+
+            </article>
+
+            <!-- Esta vitrine é diferente: tem DUAS imagens (Sirius e Orion) -->
+            <article class="displayCase">
+
+                <img src="imag/sirius.png"
+                     alt="Sirius"
+                     onclick="abrirImagem(this)">
+
+                <img src="imag/orion.png"
+                     alt="Orion"
+                     onclick="abrirImagem(this)">
+
+                <h3>Orion e Sirius</h3>
+
+                <p>Energia Viva</p>
+
+            </article>
+
+            <article class="displayCase">
+
+                <img src="imag/uriel.png"
+                     alt="Uriel"
+                     onclick="abrirImagem(this)">
+
+                <h3>Uriel</h3>
+
+                <p>Aurora Gélida</p>
+
+            </article>
+             <article class="displayCase">
+
+                <img src="imag/nova.png"
+                     alt="Nova"
+                     onclick="abrirImagem(this)">
+
+                <h3>Nova</h3>
+
+                <p>Flor Sombria</p>
+
+            </article>
+             <article class="displayCase">
+
+                <img src="imag/nokko.png"
+                     alt="Nokko"
+                     onclick="abrirImagem(this)">
+
+                <h3>Nokko</h3>
+
+                <p>Praga Rubra</p>
+
+            </article>
+
+        </section>
+
+        <!-- Destaque especial fora da grelha, com moldura dourada maior -->
+        <section id="hallOfFame">
+
+            <h2>Hall of Fame</h2>
+
+            <img src="imag/volt.png"
+                 alt="Volt"
+                 onclick="abrirImagem(this)">
+
+            <h3>Volt</h3>
+
+            <p>
+                A peça central da coleção, escolhida como o Fashionframe favorito.
+            </p>
+
+        </section>
+        
+    </main>
+
+    <!-- 
+        Script com duas funções:
+        - abrirImagem(img): copia o "src" da imagem clicada para dentro
+          do modal e torna o modal visível (display: flex)
+        - fecharImagem(): esconde o modal outra vez (display: none)
+    -->
+    <script>
+        function abrirImagem(img) {
+            document.getElementById("imagemModal").src = img.src;
+            document.getElementById("modal").style.display = "flex";
+        }
+
+        function fecharImagem() {
+            document.getElementById("modal").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>
