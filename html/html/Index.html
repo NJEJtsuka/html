@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="Style/Index.css">
+</head>
+
+<body>
+
+    <!-- PRIMEIRO ECRÃ: MAPA INTERATIVO -->
+    <section class="map-hero">
+
+        <!-- Imagem de fundo -->
+        <img class="background" src="imag/fundo.png">
+
+        <!-- Container que centra o mapa no ecrã -->
+        <div class="mapContainer">
+
+        <!-- "Palco" onde ficam a imagem do mapa e os rótulos de texto -->
+        <div class="mapStage">
+
+            <!-- 
+                Estes <h2> são só os RÓTULOS DE TEXTO que aparecem por cima
+                do mapa. Estão posicionados com CSS (position: absolute)
+                para caírem exatamente em cima de cada planeta.
+                Não são clicáveis por si só — quem é clicável é a área
+                correspondente no <map> mais abaixo.
+            -->
+           <h2 class="planet-label" data-x="597" data-y="479">Sirius e Orion</h2>
+            <h2 class="planet-label" data-x="560" data-y="254">Arsenal</h2>
+            <h2 class="planet-label" data-x="771" data-y="84">História</h2>
+            <h2 class="planet-label" data-x="966" data-y="350">Volt</h2>
+            <h2 class="planet-label" data-x="1141" data-y="263">Em desenvolvimento</h2>
+            <h2 class="planet-label" data-x="1171" data-y="516">O que é Warframe</h2>
+            <h2 class="planet-label" data-x="1314" data-y="546">Pets</h2>
+            <h2 class="planet-label" data-x="1427" data-y="820">Fashion Frame</h2>
+            <h2 class="planet-label" data-x="1062" data-y="730">Em desenvolvimento</h2>
+            <h2 class="planet-label" data-x="773" data-y="693">Em desenvolvimento</h2>
+            <h2 class="planet-label" data-x="465" data-y="660">Em desenvolvimento</h2>
+            <h2 class="planet-label" data-x="589" data-y="828">Porque jogar Warframe</h2>
+            <h2 class="planet-label" data-x="306" data-y="527">Limbo</h2>
+            <!-- 
+                Imagem do mapa com um "image map" associado (usemap="#image-map").
+                Um image map permite definir zonas clicáveis dentro de UMA
+                única imagem, em vez de teres de recortar a imagem em vários
+                botões separados.
+            -->
+            <img id="mapa" src="imag/Planetas.png" usemap="#image-map">
+
+            <!-- 
+                Definição das zonas clicáveis do mapa.
+                Cada <area> é um "botão invisível" em forma de círculo
+                (shape="circle"), definido pelas coordenadas
+                coords="x,y,raio" — x e y são o centro do círculo em pixels
+                dentro da imagem original, e o terceiro valor é o raio.
+                O href diz para que página vai quando se clica ali.
+            -->
+            <map name="image-map">
+                <area id="jupiter" href="Sirius.html" coords="597,479,65" shape="circle">
+                <area id="ceres" href="Armas.html" coords="560,254,23" shape="circle">
+                <area id="sedna" href="historia.html" coords="771,84,24" shape="circle">
+                <area id="mars" href="volt.html" coords="966,350,45" shape="circle">
+                <area id="eris" href="emDesenvolimento.html" coords="1141,263,25" shape="circle">
+                <area id="terra" href="oque.html" coords="1171,516,43" shape="circle">
+                <area id="lua" href="pet.html" coords="1314,546,14" shape="circle">
+                <area id="neptuno" href="fashionframe.html" coords="1427,820,40" shape="circle">
+                <area id="venus" href="emDesenvolimento.html" coords="1062,730,38" shape="circle">
+                <area id="mercury" href="emDesenvolimento.html" coords="773,693,25" shape="circle">
+                <area id="ia"href="emDesenvolimento.html" coords="465,660,29" shape="circle">
+                <area id="saturn" href="porque.html" coords="589,828,40" shape="circle">
+                <area id="europe" href="Limbo.html" coords="306,527,38" shape="circle">
+            </map>
+
+        </div>
+
+        </div>
+    </section>
+<script>
+window.addEventListener("load", resizeEverything);
+window.addEventListener("resize", resizeEverything);
+
+function resizeEverything() {
+
+    const img = document.getElementById("mapa");
+    const areas = document.querySelectorAll("map area");
+    const labels = document.querySelectorAll(".planet-label");
+
+    if (!img.naturalWidth || !img.naturalHeight) return;
+
+    const scaleX = img.clientWidth / img.naturalWidth;
+    const scaleY = img.clientHeight / img.naturalHeight;
+
+    // Áreas clicáveis
+    areas.forEach(area => {
+
+        if (!area.dataset.originalCoords)
+            area.dataset.originalCoords = area.coords;
+
+        const c = area.dataset.originalCoords.split(",");
+
+        c[0] = Math.round(c[0] * scaleX);
+        c[1] = Math.round(c[1] * scaleY);
+        c[2] = Math.round(c[2] * ((scaleX + scaleY) / 2));
+
+        area.coords = c.join(",");
+    });
+
+    // Textos
+    labels.forEach((label, index) => {
+
+    const area = areas[index];
+
+    const coords = area.dataset.originalCoords.split(",");
+
+    const x = Number(coords[0]) * scaleX;
+    const y = Number(coords[1]) * scaleY;
+
+    const radius = Number(coords[2]) * ((scaleX + scaleY) / 2);
+
+    label.style.left = x + "px";
+    label.style.top = (y - radius - 10) + "px";
+});
+}
+</script>
+</body>
+</html>

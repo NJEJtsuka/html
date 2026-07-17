@@ -1,0 +1,308 @@
+/* -------------------- */
+/* Geral */
+/* -------------------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#0b0f12;
+    color:#d8d8d8;
+    line-height:1.7;
+}
+
+/* -------------------- */
+/* Header */
+/* -------------------- */
+
+header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 60px;
+
+    background:#13181d;
+
+    border-bottom:2px solid #4fd8ff;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+
+    color:#6ee6ff;
+
+    letter-spacing:2px;
+}
+
+header a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+header a:hover{
+
+    color:#d4af37;
+}
+
+/* -------------------- */
+/* Hero */
+/* -------------------- */
+
+#hero{
+
+    text-align:center;
+
+    padding:90px 20px;
+
+    background:linear-gradient(#10161d,#0b0f12);
+}
+
+#hero h2{
+
+    font-size:3.2rem;
+
+    color:#d4af37;
+
+    margin-bottom:20px;
+}
+
+#hero p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    font-size:1.15rem;
+
+    color:#d0d0d0;
+}
+
+/* -------------------- */
+/* Companheiros */
+/* -------------------- */
+
+#companions{
+
+    width:90%;
+    max-width:1500px;
+
+    margin:70px auto;
+
+    display:grid;
+
+    /* auto-fit + minmax(320px, 1fr): cria automaticamente tantas colunas
+       quantas couberem, cada uma com no mínimo 320px */
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:35px;
+}
+
+/* -------------------- */
+/* Cartões */
+/* -------------------- */
+
+.pet{
+
+    background:#151b22;
+
+    border:2px solid #2b3642;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    transition:.35s;
+
+    box-shadow:0 0 18px rgba(0,0,0,.45);
+}
+
+/*
+    ========================================================
+    EFEITO DE HOVER PRINCIPAL: "sobe e fica com contorno azul"
+    ========================================================
+    É SÓ CSS, não há JavaScript nenhum envolvido. Funciona assim.
+*/
+.pet:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#4fd8ff;
+
+    box-shadow:0 0 28px rgba(79,216,255,.25);
+}
+
+.pet img{
+
+    width:100%;
+
+    height:320px;
+
+    object-fit:cover;
+
+    background:#0d1117;
+}
+
+.pet h2{
+
+    margin-top:25px;
+
+    color:#6ee6ff;
+}
+
+.pet h3{
+
+    color:#d4af37;
+
+    margin:10px 0 20px;
+
+    font-weight:normal;
+}
+
+.pet p{
+
+    padding:0 25px;
+
+    color:#d2d2d2;
+
+    min-height:110px;
+}
+
+.pet span{
+
+    display:inline-block;
+
+    margin:30px 0;
+
+    padding:10px 22px;
+
+    background:#4fd8ff;
+
+    color:#000;
+
+    font-weight:bold;
+
+    border-radius:25px;
+}
+
+/* -------------------- */
+/* Terminal */
+/* -------------------- */
+
+#terminal{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:80px auto;
+
+    padding:45px;
+
+    text-align:center;
+
+    background:#151b22;
+
+    border:2px solid #4fd8ff;
+
+    border-radius:15px;
+}
+
+#terminal h2{
+
+    color:#d4af37;
+
+    margin-bottom:20px;
+
+    font-size:2.2rem;
+}
+
+#terminal p{
+
+    max-width:850px;
+
+    margin:auto;
+}
+
+/* -------------------- */
+/* Footer */
+/* -------------------- */
+
+footer{
+
+    margin-top:80px;
+
+    padding:25px;
+
+    text-align:center;
+
+    background:#12161b;
+
+    border-top:2px solid #4fd8ff;
+
+    color:#888;
+}
+
+/* -------------------- */
+/* Scroll */
+/* -------------------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#4fd8ff;
+
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#d4af37;
+}
+
+/* -------------------- */
+/* Responsivo */
+/* -------------------- */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+    }
+
+    #hero h2{
+
+        font-size:2.5rem;
+    }
+
+    #companions{
+
+        width:95%;
+    }
+
+}

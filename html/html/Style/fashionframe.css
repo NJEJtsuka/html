@@ -1,0 +1,350 @@
+/* -------------------- */
+/* Geral */
+/* -------------------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI, Arial, sans-serif;
+    background:#0b0d12;
+    color:white;
+    line-height:1.6;
+}
+
+/* -------------------- */
+/* Cabeçalho */
+/* -------------------- */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 60px;
+
+    background:rgba(15,15,20,.95);
+
+    border-bottom:2px solid #d4af37;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+    color:#f6e6a6;
+    letter-spacing:2px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+header a:hover{
+    color:#d4af37;
+}
+
+/* -------------------- */
+/* Hero */
+/* -------------------- */
+
+#hero{
+
+    min-height:60vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    background-image:url("img/orokin.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+#hero h2{
+
+    font-size:4rem;
+
+    color:#f4d46c;
+
+    margin-bottom:20px;
+}
+
+#hero p{
+
+    max-width:800px;
+
+    font-size:1.2rem;
+
+    background:rgba(0,0,0,.55);
+
+    padding:20px;
+
+    border-left:5px solid gold;
+}
+
+/* -------------------- */
+/* Galeria */
+/* -------------------- */
+
+#gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+    padding:70px;
+}
+
+/* -------------------- */
+/* Vitrines */
+/* -------------------- */
+
+.displayCase{
+
+    background:#161b22;
+
+    border:2px solid #c8a542;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    transition:.4s;
+
+    text-align:center;
+
+    box-shadow:0 0 15px rgba(255,215,0,.08);
+}
+
+/* Sobe + muda para borda azul-clara (contraste com o dourado do estado normal) */
+.displayCase:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 30px rgba(120,220,255,.45);
+
+    border-color:#7ce8ff;
+}
+
+.displayCase img{
+
+    width:100%;
+
+    height:350px;
+
+    object-fit:cover;
+}
+
+.displayCase h3{
+
+    margin-top:20px;
+
+    color:#ffe08a;
+}
+
+.displayCase p{
+
+    padding:15px;
+
+    color:#d7d7d7;
+}
+
+.displayCase button{
+
+    margin:20px;
+
+    padding:12px 25px;
+
+    background:#d4af37;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.displayCase button:hover{
+
+    background:#7ce8ff;
+
+    color:black;
+}
+
+/* -------------------- */
+/* Hall of Fame */
+/* -------------------- */
+
+#hallOfFame{
+
+    margin:80px;
+
+    padding:50px;
+
+    border:3px solid gold;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:#111722;
+}
+
+#hallOfFame h2{
+
+    font-size:3rem;
+
+    color:#ffd86a;
+
+    margin-bottom:40px;
+}
+
+#hallOfFame img{
+
+    width:450px;
+
+    max-width:100%;
+
+    border-radius:20px;
+
+    border:4px solid gold;
+
+    box-shadow:0 0 35px rgba(255,215,0,.35);
+}
+
+#hallOfFame h3{
+
+    margin-top:30px;
+
+    color:#ffffff;
+
+    font-size:2rem;
+}
+
+#hallOfFame p{
+
+    max-width:800px;
+
+    margin:30px auto;
+
+    color:#d0d0d0;
+}
+
+/* -------------------- */
+/* Rodapé */
+/* -------------------- */
+
+footer{
+
+    margin-top:80px;
+
+    text-align:center;
+
+    padding:25px;
+
+    background:#0c0c10;
+
+    border-top:2px solid gold;
+
+    color:#999;
+}
+
+/* -------------------- */
+/* Responsivo */
+/* -------------------- */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+    }
+
+    #gallery{
+
+        padding:30px;
+    }
+
+    #hero h2{
+
+        font-size:2.8rem;
+    }
+
+    #hallOfFame{
+
+        margin:30px;
+    }
+
+}
+
+/* -------------------- */
+/* Modal (janela para ver imagem ampliada) */
+/* -------------------- */
+
+#modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    cursor:pointer;
+}
+
+#modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+/* -------------------- */
+/* Scrollbar */
+/* -------------------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#d4af37;
+
+    border-radius:20px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#5ddcff;
+
+}

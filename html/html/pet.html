@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conservação Tenno</title>
+
+    <link rel="stylesheet" href="Style/pet.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Santuário de Companheiros</h1>
+
+    <a href="index.html">← Voltar ao Sistema Solar</a>
+
+</header>
+
+<main>
+
+<!-- Secção de introdução (hero) -->
+<section id="hero">
+
+    <h2>Os Companheiros dos Tenno</h2>
+
+    <p>
+        Nenhum Tenno combate verdadeiramente sozinho.
+        Companheiros oferecem suporte constante, desde recolha automática
+        de recursos até reforço ofensivo e proteção durante as missões.
+    </p>
+
+</section>
+
+<!-- 
+    Grelha de cartões (cada .pet é um cartão). No CSS, #companions usa
+    "grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))", o que
+    faz os cartões reorganizarem-se automaticamente consoante o espaço
+    disponível (responsivo sem precisar de media queries extra).
+-->
+<section id="companions">
+
+    <article class="pet">
+
+        <img src="imag/panzer.png" alt="Panzer Vulpaphyla">
+
+        <h2>Panzer Vulpaphyla</h2>
+
+        <h3>Infested Companion</h3>
+
+        <p>
+            Especialista em espalhar efeitos de estado pelos inimigos,
+            mantendo pressão constante durante todo o combate.
+        </p>
+
+        <span>Status Specialist</span>
+
+    </article>
+
+    <article class="pet">
+
+        <img src="imag/smeeta.png" alt="Smeeta Kavat">
+
+        <h2>Smeeta Kavat</h2>
+
+        <h3>Kavat</h3>
+
+        <p>
+            Conhecida pelos seus reforços aleatórios, capazes de aumentar
+            recursos, afinidade e diversos benefícios temporários.
+        </p>
+
+        <span>Resource Booster</span>
+
+    </article>
+
+    <article class="pet">
+
+        <img src="imag/nautilus.png" alt="Nautilus">
+
+        <h2>Nautilus</h2>
+
+        <h3>Sentinel</h3>
+
+        <p>
+            Sentinel desenvolvido para controlar grupos de inimigos,
+            facilitando o combate através do posicionamento dos adversários.
+        </p>
+
+        <span>Crowd Control</span>
+
+    </article>
+
+    <article class="pet">
+
+        <img src="imag/hound.png" alt="Hound">
+
+        <h2>Hound</h2>
+
+        <h3>Robotic Companion</h3>
+
+        <p>
+            Companheiro robótico altamente personalizável,
+            capaz de combinar diferentes módulos para criar
+            estilos de suporte únicos.
+        </p>
+
+        <span>Custom Support</span>
+
+    </article>
+
+</section>
+</main>
+
+</body>
+
+</html>

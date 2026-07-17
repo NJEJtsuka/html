@@ -1,0 +1,370 @@
+/* -------------------- */
+/* Geral */
+/* -------------------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#080b10;
+    color:#ffffff;
+    line-height:1.7;
+}
+
+/* -------------------- */
+/* Header */
+/* -------------------- */
+
+header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 60px;
+
+    background:#111722;
+
+    border-bottom:2px solid #d4af37;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+
+    color:#5bd8ff;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+}
+
+header a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+header a:hover{
+
+    color:#d4af37;
+}
+
+/* -------------------- */
+/* Transmissão */
+/* -------------------- */
+
+#transmission{
+
+    margin:60px auto;
+
+    width:90%;
+    max-width:1400px;
+
+    background:#10151d;
+
+    border:2px solid #4ecbff;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 0 30px rgba(0,180,255,.25);
+}
+
+#statusBar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:15px 25px;
+
+    background:#0b1016;
+
+    color:#59d7ff;
+
+    border-bottom:1px solid #2b5e74;
+
+    font-size:.9rem;
+
+    letter-spacing:2px;
+}
+
+#lotusPanel{
+
+    display:flex;
+
+    gap:50px;
+
+    align-items:center;
+
+    padding:50px;
+}
+
+#lotusImage{
+
+    flex:1;
+
+    text-align:center;
+}
+
+#lotusImage img{
+
+    width:320px;
+
+    max-width:100%;
+
+    filter:drop-shadow(0 0 25px rgba(70,220,255,.6));
+}
+
+#lotusMessage{
+
+    flex:2;
+}
+
+#lotusMessage h2{
+
+    color:#5ddcff;
+
+    margin-bottom:20px;
+
+    text-transform:uppercase;
+}
+
+#lotusMessage h3{
+
+    color:#d9b95b;
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+}
+
+#lotusMessage p{
+
+    margin-bottom:20px;
+
+    color:#d6d6d6;
+}
+
+/* -------------------- */
+/* Segmentos */
+/* -------------------- */
+
+.segment{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:50px auto;
+
+    padding:35px;
+
+    background:#111722;
+
+    border-left:6px solid #4dd6ff;
+
+    border-radius:10px;
+
+    transition:.3s;
+}
+
+/* Mesmo tipo de efeito "sobe ao passar o rato" visto em pet.css */
+.segment:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 20px rgba(0,200,255,.25);
+}
+
+.segment h2{
+
+    color:#d8b14d;
+
+    margin-bottom:20px;
+
+    letter-spacing:2px;
+}
+
+.segment p{
+
+    color:#d5d5d5;
+}
+
+/* -------------------- */
+/* Final */
+/* -------------------- */
+
+#ending{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:80px auto;
+
+    text-align:center;
+}
+
+#progressBox{
+
+    margin-bottom:40px;
+}
+
+#progressBox h3{
+
+    color:#57d9ff;
+
+    margin-bottom:20px;
+}
+
+#progressBar{
+
+    width:100%;
+
+    height:22px;
+
+    background:#1a212b;
+
+    border:1px solid #3abff2;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+#progress{
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(90deg,#4fd9ff,#d4af37);
+
+    animation:loading 3s ease-in-out;
+}
+
+blockquote{
+
+    font-size:1.3rem;
+
+    font-style:italic;
+
+    color:#f0e5b3;
+
+    margin:50px auto;
+
+    max-width:900px;
+}
+
+.button{
+
+    display:inline-block;
+
+    padding:18px 40px;
+
+    background:#d4af37;
+
+    color:black;
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    transition:.3s;
+}
+
+.button:hover{
+
+    background:#5ddcff;
+}
+
+/* -------------------- */
+/* Animações */
+/* -------------------- */
+
+@keyframes loading{
+
+    from{
+        width:0%;
+    }
+
+    to{
+        width:100%;
+    }
+
+}
+
+/* -------------------- */
+/* Responsivo */
+/* -------------------- */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+    }
+
+    #lotusPanel{
+
+        flex-direction:column;
+
+        text-align:center;
+    }
+
+    #lotusImage img{
+
+        width:220px;
+    }
+
+    #lotusMessage h3{
+
+        font-size:1.6rem;
+    }
+
+}
+/* -------------------- */
+/* Scrollbar */
+/* -------------------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#5ddcff;
+
+    border-radius:20px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#5ddcff;
+
+}
